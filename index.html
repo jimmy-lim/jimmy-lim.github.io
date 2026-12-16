@@ -9,7 +9,11 @@ layout: default
       <h1><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h1>
 
       <div class="entry">
+        {% if post.cover %}
+        <p><a href="{{ site.baseurl }}{{ post.url }}"><img src="{{ site.baseurl }}{{ post.cover }}" alt="{{ post.description | escape }}" /></a></p>
+        {% else %}
         {{ post.excerpt }}
+        {% endif %}
       </div>
 
       <a href="{{ site.baseurl }}{{ post.url }}" class="read-more">Read More</a>

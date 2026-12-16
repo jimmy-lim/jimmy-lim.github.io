@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" font-family="'SFMono-Regular','Consolas','Liberation Mono',Menlo,monospace">
+  <!-- homepage cover: few words, big enough to read on a phone -->
+  <rect width="1200" height="420" fill="#1a1b26"/>
+  <text x="60" y="95" font-size="44" fill="#7f83a3" xml:space="preserve">USER    %CPU    COMMAND</text>
+  <rect x="36" y="125" width="1128" height="76" rx="8" fill="#f7768e" fill-opacity="0.15"/>
+  <text x="60" y="178" font-size="44" fill="#c0caf5" xml:space="preserve">doe     <tspan fill="#f7768e" font-weight="bold">1515</tspan>    <tspan fill="#9ece6a" font-weight="bold">-bash</tspan></text>
+  <text x="60" y="330" font-size="56" font-weight="bold" fill="#c0caf5">This is not bash. <tspan fill="#f7768e">It's a miner.</tspan></text>
+</svg>

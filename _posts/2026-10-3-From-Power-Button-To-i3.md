@@ -3,6 +3,7 @@ layout: post
 title: From power button to i3
 tags: IT
 description: Reading my laptop's dmesg line by line to learn how Linux boots, all the way up to the desktop that replaced Windows.
+cover: /images/power-button-to-i3-cover.svg
 ---
 
 ![An i3 desktop with three tiled terminals: dmesg showing the kernel boot with "Run /init as init process" highlighted, systemd-analyze reporting a 13.6 second boot, and the .xinitrc and i3 config lines that start the desktop, above an i3bar status line]({{ site.baseurl }}/images/power-button-to-i3.svg)

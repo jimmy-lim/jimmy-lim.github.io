@@ -3,6 +3,7 @@ layout: post
 title: The bash that wasn't
 tags: [security, sysadmin, incident]
 description: A process called -bash was eating 15 cores. It was not bash.
+cover: /images/bash-that-wasnt-cover.svg
 ---
 
 ![A ps listing showing a process named -bash using 40 threads and 1515% CPU, with its binary deleted — captioned "This is not bash. It's a miner."]({{ site.baseurl }}/images/bash-that-wasnt.svg)

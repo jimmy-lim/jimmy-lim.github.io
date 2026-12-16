@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" font-family="'SFMono-Regular','Consolas','Liberation Mono',Menlo,monospace">
+  <!-- homepage cover: few words, big enough to read on a phone -->
+  <rect width="1200" height="420" fill="#1a1b26"/>
+  <text x="60" y="95" font-size="44" fill="#c0caf5"><tspan fill="#7aa2f7">$</tspan> dmesg | less</text>
+  <text x="60" y="185" font-size="44" fill="#c0caf5"><tspan fill="#7f83a3">[0.000000]</tspan> Linux version 6.12</text>
+  <rect x="36" y="215" width="1128" height="72" rx="8" fill="#e0af68" fill-opacity="0.15"/>
+  <text x="60" y="266" font-size="44" fill="#e0af68" font-weight="bold"><tspan fill="#7f83a3" font-weight="normal">[0.559019]</tspan> Run /init as init process</text>
+  <text x="60" y="354" font-size="44" fill="#9ece6a">Startup finished in 13.604s</text>
+</svg>
