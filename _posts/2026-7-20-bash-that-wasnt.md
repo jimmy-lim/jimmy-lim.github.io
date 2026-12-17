@@ -6,14 +6,20 @@ description: A process called -bash was eating 15 cores. It was not bash.
 cover: /images/bash-that-wasnt-cover.svg
 ---
 
-![A ps listing showing a process named -bash using 40 threads and 1515% CPU, with its binary deleted — captioned "This is not bash. It's a miner."]({{ site.baseurl }}/images/bash-that-wasnt.svg)
+<p><picture>
+  <source media="(max-width: 640px)" srcset="{{ site.baseurl }}/images/bash-that-wasnt-cover.svg">
+  <img src="{{ site.baseurl }}/images/bash-that-wasnt.svg" alt="A ps listing showing a process named -bash using 40 threads and 1515% CPU, with its binary deleted — captioned &quot;This is not bash. It's a miner.&quot;">
+</picture></p>
 
 It started with `btop`. One process, named `-bash`, quietly devouring fifteen CPU cores like it paid rent. Real `bash` is a shell. It waits for you to type. It does not pin a CPU, let alone fifteen of them.
 
 So I looked closer.
 
 ```
-ps: 40 threads, 2.4 GB RAM, 1515% CPU, parent PID 1
+40 threads
+2.4 GB RAM
+1515% CPU
+parent PID 1
 ```
 
 Forty threads. Two and a half gigs. `bash` uses about none of that. This process had simply put on a `bash` costume and hoped nobody would check the receipts. I checked the receipts.

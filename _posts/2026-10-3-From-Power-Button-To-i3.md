@@ -6,7 +6,10 @@ description: Reading my laptop's dmesg line by line to learn how Linux boots, al
 cover: /images/power-button-to-i3-cover.svg
 ---
 
-![An i3 desktop with three tiled terminals: dmesg showing the kernel boot with "Run /init as init process" highlighted, systemd-analyze reporting a 13.6 second boot, and the .xinitrc and i3 config lines that start the desktop, above an i3bar status line]({{ site.baseurl }}/images/power-button-to-i3.svg)
+<p><picture>
+  <source media="(max-width: 640px)" srcset="{{ site.baseurl }}/images/power-button-to-i3-cover.svg">
+  <img src="{{ site.baseurl }}/images/power-button-to-i3.svg" alt="An i3 desktop with three tiled terminals: dmesg showing the kernel boot with &quot;Run /init as init process&quot; highlighted, systemd-analyze reporting a 13.6 second boot, and the .xinitrc and i3 config lines that start the desktop, above an i3bar status line">
+</picture></p>
 
 I wanted to actually understand what happens between pressing the power button and seeing my desktop. So I dumped `dmesg` on my old Acer Aspire S5 (i5-7200U, 8 GB, NVMe, Debian 13) and read all 1,031 lines in order.
 
@@ -40,15 +43,15 @@ Command line: BOOT_IMAGE=/boot/vmlinuz-6.12.107+deb13-amd64 root=UUID=... ro qui
 
 Then the firmware hands over the **memory map** (`BIOS-e820` lines): which physical address ranges are RAM and which belong to firmware or hardware. Then the **ACPI tables**: the firmware's description of everything the kernel can't discover by itself. Power buttons, battery, fans, sleep states, interrupt wiring. Some of those tables contain actual bytecode the kernel will run later.
 
-At this point there's one CPU core, no drivers, and no memory allocator.
+At this point there's one CPU running, no drivers, and no memory allocator.
 
 ## Memory, then CPUs (0.01 to 0.08 s)
 
 - `Zone ranges: DMA / DMA32 / Normal`: memory gets split into zones because some ancient devices can only reach the first 16 MB or 4 GB.
 - `SLUB:`: the kernel's own memory allocator comes up. From here it can `malloc`, kernel-style.
 - `Spectre V1 / V2 / RETBleed / MDS / ...`: a long list of CPU security workarounds. A 2016 CPU gets most of them.
-- `smpboot: CPU0: Intel(R) Core(TM) i5-7200U`: everything so far ran on **one** core.
-- `smp: Bringing up secondary CPUs ... #1 #2 #3`: the other three get woken up.
+- `smpboot: CPU0: Intel(R) Core(TM) i5-7200U`: everything so far ran on **one** CPU.
+- `smp: Bringing up secondary CPUs ... #1 #2 #3`: the other three get woken up. (It's a dual-core chip with two threads per core, so Linux counts four.)
 - `Memory: 7874272K/8253572K available`: the final RAM count.
 - `devtmpfs: initialized`: `/dev` exists. Device files will appear as drivers find hardware.
 
@@ -64,6 +67,7 @@ At this point there's one CPU core, no drivers, and no memory allocator.
 | `01:00.0 [8086:f1a5]` | NVMe SSD |
 | `02:00.0 [168c:003e]` | Atheros Wi-Fi |
 | `03:00.0 [10ec:5229]` | SD card reader |
+{: .bordered}
 
 `8086` is Intel's vendor ID. Someone at Intel had a sense of humour.
 
@@ -174,7 +178,7 @@ Windows does all of the same jobs. It just doesn't show you the seams. Lined up 
 | Startup apps | Startup folder / Run keys | i3 `exec` lines + dex |
 | Lock screen | Win+L | i3lock |
 | Network tray icon | network flyout | nm-applet |
-| Event Viewer | Event Viewer | `dmesg` + `journalctl` |
+| System logs | Event Viewer | `dmesg` + `journalctl` |
 {: .bordered}
 
 The difference is that on Windows every row is one company's binary, glued together and hidden. Here every row is a separate program I picked, and I can read a log line telling me exactly when it started. The whole thing fits in one page of ASCII.

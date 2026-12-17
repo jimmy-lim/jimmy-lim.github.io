@@ -23,3 +23,12 @@ diy:
 electronic:
   name: electronic
   description: Electronics and hardware tinkering.
+security:
+  name: security
+  description: Break-ins, hardening and lessons learned.
+sysadmin:
+  name: sysadmin
+  description: Running and fixing servers.
+incident:
+  name: incident
+  description: Things that went wrong, and why.

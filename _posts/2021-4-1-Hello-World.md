@@ -2,6 +2,8 @@
 layout: post
 title: Up and Running!
 tags: IT
+home: false
+description: How this site was set up in 2021 and modernised in 2026.
 ---
 
 - Forked jekyll-now
@@ -12,7 +14,7 @@ tags: IT
 
 ![_config.yml]({{ site.baseurl }}/images/first-post.png)
 
-The easiest way to make your first post is to edit this one. Go into /_posts/ and update the Hello World markdown file. For more instructions head over to the [Jekyll Now repository](https://github.com/barryclark/jekyll-now) on GitHub.
+This site started from the [Jekyll Now](https://github.com/barryclark/jekyll-now) template.
 
 Update 20210603 tags added by referring to [this](https://longqian.me/2017/02/09/github-jekyll-tag)
 For new tags in future

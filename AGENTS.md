@@ -23,7 +23,7 @@ GitHub Pages whitelist.
 | `_data/tags.yml` | Tag metadata (slug → name + description), single source for tag pages and the `/tags/` index |
 | `tag/` | One stub per tag → generates `/tag/<slug>/` listing page |
 | `tags.md` | `/tags/` index — all tags with descriptions + post counts |
-| `images/` | Post images; reference as `{{ site.baseurl }}/images/<file>`. Optional front matter `cover: /images/<file>` sets a separate, phone-readable image for the homepage |
+| `images/` | Post images; reference as `{{ site.baseurl }}/images/<file>`. Optional front matter `cover: /images/<file>` sets a separate, phone-readable image for the homepage. `home: false` keeps a post off the homepage (still listed under its tags) |
 | `style.scss`, `_sass/` | Styles. Mobile rules live behind the `@include mobile` mixin — do not override them with inline `position:absolute` (that caused a past mobile-overlap bug). |
 
 ## Tags

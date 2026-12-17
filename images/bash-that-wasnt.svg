@@ -46,7 +46,7 @@
 
   <!-- punchline -->
   <text x="128" y="502" font-size="34" font-weight="bold" fill="#c0caf5">This is not bash.</text>
-  <text x="470" y="502" font-size="34" font-weight="bold" fill="#f7768e">It's a miner.</text>
+  <text x="484" y="502" font-size="34" font-weight="bold" fill="#f7768e">It's a miner.</text>
 
   <!-- blinking caret -->
   <rect x="128" y="526" width="12" height="22" fill="#7aa2f7"/>

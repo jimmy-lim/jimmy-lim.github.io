@@ -4,13 +4,17 @@ layout: default
 
 <div class="posts">
   {% for post in site.posts %}
+    {% if post.home == false %}{% continue %}{% endif %}
     <article class="post">
 
       <h1><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h1>
 
+      <div class="date">{{ post.date | date: "%-d %B %Y" }}</div>
+
       <div class="entry">
         {% if post.cover %}
-        <p><a href="{{ site.baseurl }}{{ post.url }}"><img src="{{ site.baseurl }}{{ post.cover }}" alt="{{ post.description | escape }}" /></a></p>
+        <p><a href="{{ site.baseurl }}{{ post.url }}"><img src="{{ site.baseurl }}{{ post.cover }}" alt="" /></a></p>
+        <p>{{ post.description }}</p>
         {% else %}
         {{ post.excerpt }}
         {% endif %}
@@ -20,3 +24,5 @@ layout: default
     </article>
   {% endfor %}
 </div>
+
+<p class="more-posts"><a href="{{ site.baseurl }}/tags/">Browse all posts by tag</a></p>

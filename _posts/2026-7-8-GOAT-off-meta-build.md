@@ -2,6 +2,7 @@
 layout: post
 title: A mage who can't melee is no good mage
 tags: [TOTD, off-meta]
+home: false
 description: GOAT — off meta build.
 ---
 
